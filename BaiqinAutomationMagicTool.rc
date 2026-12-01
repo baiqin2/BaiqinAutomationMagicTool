@@ -1,0 +1,53 @@
+#include <windows.h>
+
+/* ============================================================
+   BaiqinAutomationMagicTool 资源脚本
+   版本：v2.4.2
+   ============================================================ */
+
+#define BAMT_FILEVERSION      2,4,2,0
+#define BAMT_PRODUCTVERSION   2,4,2,0
+#define BAMT_VERSION_STRING   "2.4.2"
+
+/* 应用图标：10 个尺寸（16/20/24/32/40/48/64/96/128/256）
+   ID 101 为 exe 文件图标（资源管理器 / 桌面 / 任务管理器）
+   ICON 数据编译进 exe，删除 bamt.ico 后图标依旧生效 */
+#define IDI_APP_ICON          101
+
+IDI_APP_ICON ICON "bamt.ico"
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    BAMT_FILEVERSION
+ PRODUCTVERSION BAMT_PRODUCTVERSION
+ FILEFLAGSMASK  0x3fL
+#ifdef _DEBUG
+ FILEFLAGS     0x1L
+#else
+ FILEFLAGS     0x0L
+#endif
+ FILEOS        0x40004L
+ FILETYPE      0x1L
+ FILESUBTYPE   0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName",      "Baiqin"
+            VALUE "FileDescription",  "Baiqin Automation Magic Tool"
+            VALUE "FileVersion",      BAMT_VERSION_STRING
+            VALUE "InternalName",     "BaiqinAutomationMagicTool"
+            VALUE "LegalCopyright",   "MIT License"
+            VALUE "OriginalFilename", "BaiqinAutomationMagicTool.exe"
+            VALUE "ProductName",      "Baiqin Automation Magic Tool"
+            VALUE "ProductVersion",   BAMT_VERSION_STRING
+            VALUE "Comments",         "Per-process network guard for Adobe suite on Windows"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END

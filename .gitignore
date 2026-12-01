@@ -1,0 +1,17 @@
+.vs/
+x64/
+*.pdb
+*.obj
+*.iobj
+*.ipdb
+*.res
+*.tlog/
+*.log
+*.user
+*.ini
+*.ini.orig-*
+*.suo
+*.db
+*.lastbuildstate
+*.exe
+*.recipe
