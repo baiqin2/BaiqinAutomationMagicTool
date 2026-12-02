@@ -7,7 +7,7 @@
 | 文件名                 | `baiqinautomationmagictool.exe`                                                        |
 | 文件大小                | 559,616 字节（约 546 KB）                                                                   |
 | 文件类型                | PE32+ 可执行文件（Windows GUI 程序，x86-64 原生 C/C++，MSVC 编译）                                    |
-| SHA-256             | `4f0acef3e1c6dea6207270fc53d00502820ce321644a670798ee294b02fb1ef6`                     |
+| SHA-256             | `fc143173665836680442fe8a9541eaa41c560bd5fa66b6de51d8b350e0ff864a`                     |
 | MD5                 | `348c40cd4a189727933ac8b8e06066b0`                                                     |
 | 版本号                 | 2.4.2                                                                                  |
 | 产品名称                | Baiqin Automation Magic Tool                                                           |
