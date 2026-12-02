@@ -21,7 +21,7 @@
 #define APP_TITLE       L"Baiqin Automation Magic Tool"
 #define APP_VERSION     L"2.4.2"
 #define APP_VENDOR      L"Baiqin"
-#define APP_LICENSE     L"MIT License"
+#define APP_LICENSE     L"Copyright (C) 2026 柏钦软件工作室"
 #define APP_INI_FILE    L"BaiqinAutomationMagicTool.ini"
 
 /* 图标资源 ID，与 .rc 中的 IDI_APP_ICON 保持一致 */

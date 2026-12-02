@@ -1,7 +1,7 @@
 /* ============================================================
    BaiqinAutomationMagicTool.cpp
    Adobe 全家桶联网管控工具 —— 主程序与界面实现
-   版本 v2.4.2 / MIT License
+   版本 v2.4.2 / Copyright (C) 2026 柏钦软件工作室
    ============================================================ */
 
 #include "BaiqinAutomationMagicTool.h"

@@ -1,17 +1,17 @@
 #include <windows.h>
 
 /* ============================================================
-   BaiqinAutomationMagicTool èµ„æºè„šæœ¬
-   ç‰ˆæœ¬ï¼šv2.4.2
+   BaiqinAutomationMagicTool ×ÊÔ´½Å±¾
+   °æ±¾£ºv2.4.2
    ============================================================ */
 
 #define BAMT_FILEVERSION      2,4,2,0
 #define BAMT_PRODUCTVERSION   2,4,2,0
 #define BAMT_VERSION_STRING   "2.4.2"
 
-/* åº”ç”¨å›¾æ ‡ï¼š10 ä¸ªå°ºå¯¸ï¼ˆ16/20/24/32/40/48/64/96/128/256ï¼‰
-   ID 101 ä¸º exe æ–‡ä»¶å›¾æ ‡ï¼ˆèµ„æºç®¡ç†å™¨ / æ¡Œé¢ / ä»»åŠ¡ç®¡ç†å™¨ï¼‰
-   ICON æ•°æ®ç¼–è¯‘è¿› exeï¼Œåˆ é™¤ bamt.ico åå›¾æ ‡ä¾æ—§ç”Ÿæ•ˆ */
+/* Ó¦ÓÃÍ¼±ê£º10 ¸ö³ß´ç£¨16/20/24/32/40/48/64/96/128/256£©
+   ID 101 Îª exe ÎÄ¼şÍ¼±ê£¨×ÊÔ´¹ÜÀíÆ÷ / ×ÀÃæ / ÈÎÎñ¹ÜÀíÆ÷£©
+   ICON Êı¾İ±àÒë½ø exe£¬É¾³ı bamt.ico ºóÍ¼±êÒÀ¾ÉÉúĞ§ */
 #define IDI_APP_ICON          101
 
 IDI_APP_ICON ICON "bamt.ico"
@@ -39,7 +39,7 @@ BEGIN
             VALUE "FileDescription",  "Baiqin Automation Magic Tool"
             VALUE "FileVersion",      BAMT_VERSION_STRING
             VALUE "InternalName",     "BaiqinAutomationMagicTool"
-            VALUE "LegalCopyright",   "MIT License"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 °ØÇÕÈí¼ş¹¤×÷ÊÒ"
             VALUE "OriginalFilename", "BaiqinAutomationMagicTool.exe"
             VALUE "ProductName",      "Baiqin Automation Magic Tool"
             VALUE "ProductVersion",   BAMT_VERSION_STRING
