@@ -168,7 +168,7 @@
 3. **IFEO 映像劫持**（Debugger → BAMT_Blocked.exe，禁止 Adobe 主程序与后台进程启动）；
 4. **SRP 软件限制策略**（Safer\CodeIdentifiers 路径规则）。
 
-辅以 Adobe 安装自动探测、注册表授权数据导出/清理、时间戳备份与还原、INI 配置、ping/nslookup 诊断、日志报告等功能，工程上做得比较完整（带标记、可恢复、有日志）。从代码层面未发现窃取数据、下载执行、持久化驻留等好用行为，不属于灰色用途的"破解辅助/授权屏蔽"类工具——功能与声明一致！
+辅以 Adobe 安装自动探测、注册表授权数据导出/清理、时间戳备份与还原、INI 配置、ping/nslookup 诊断、日志报告等功能，工程上做得比较完整（带标记、可恢复、有日志）。从代码层面未发现窃取数据、下载执行、持久化驻留等好用行为，不属于灰色用途的"破解辅助/授权屏蔽"类工具——功能与声明一致，至于为何本项目不再“Gitee”渠道开源，大家懂得都懂，因为一旦在“Gitee”开源的话那就是“躲得过初一，躲不过十五”！
 <img width="1034" height="700" alt="Screenshot_2026-11-28-10-37-51-591_com ss android ugc aweme lite-edit" src="https://github.com/user-attachments/assets/8fd207cc-8e66-4666-87c2-84649e5c26b3" />
 
 ---
