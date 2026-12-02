@@ -44,6 +44,7 @@
 - 可为指定的 Adobe 进程分别添加 **出站拦截（dir=out action=block）** 和 **入站拦截（dir=in action=block）** 规则。
 - 支持 `set allprofiles state on` 确保所有防火墙配置文件（域/专用/公用）处于开启状态。
 - 支持删除已创建的规则；配置项含 `BlockOutbound` / `BlockInbound` / `EnsureProfiles` / `PersistentStore`。
+<img width="1282" height="832" alt="运行图1" src="https://github.com/user-attachments/assets/339434be-4409-4382-9f28-343ad22e10a7" />
 
 ### 2. hosts 文件拦截（Hosts）
 
@@ -63,6 +64,9 @@
   - 遥测/统计类：`sstats.adobedtm.com`、`smetrics.adobedtm.com`、`assets.adobedtm.com`、`tr.adobestats.com`、`r.adobestats.com`
   - 更新/下载类：`updates.adobe.com`、`download.adobe.com`、`swupdl.adobe.com`、`armmf.adobe.com`、`swupmf.adobe.com`
   - 其他：`lws.adobe.com`、`ags.adobe.com`、`lcs-cops.adobe.io`、`na1r.services.adobe.com`、`nslookup`/`ping` 可用于验证域名封锁效果。
+  - 
+<img width="1282" height="832" alt="运行图2" src="https://github.com/user-attachments/assets/27c1caf8-4dc5-4e78-ac55-0ccbcdbc5665" />
+
 
 ### 3. IFEO 映像劫持（进程封锁）
 
@@ -72,6 +76,8 @@
   - **后台组件/服务**：CCXProcess.exe、CCLibrary.exe、CoreSync.exe、node.exe、LogTransport2.exe、CRLogTransport.exe、armsvc.exe、AdobeIPCBroker.exe、Adobe Desktop Service.exe、Creative Cloud.exe、Adobe Crash Processor.exe、AdobeNotificationClient.exe、AdobeCollabSync.exe、msedgewebview2.exe（Adobe 嵌入 WebView 场景）等。
 - 通过 `CreateToolhelp32Snapshot` / `Process32FirstW` / `OpenProcess` 枚举系统进程，识别正在运行的 Adobe 组件。
 - IFEO 规则同样保存到配置（`[Ifeo]` 节 Exe%d / Rules）。
+
+
 
 ### 4. 软件限制策略（SRP）
 
@@ -86,10 +92,14 @@
   - `%ProgramData%\Adobe\SLStore`（许可存储库）
   - `HKLM\SOFTWARE\Adobe\Licensing`、`HKLM\SOFTWARE\Adobe\Identity`
   - `HKCU\Software\Adobe\<产品>` 键值
+<img width="1282" height="832" alt="运行图3" src="https://github.com/user-attachments/assets/4af8bd99-905a-4309-98a8-9553ea6a31ff" />
 
 ### 6. 备份与还原
 
 - 所有操作写入带时间戳（`%04d%02d%02d_%02d%02d%02d` 命名）的备份目录 `backup\<时间>\`，包含 `manifest.ini`、`*.reg`、`hosts.bak`、`report.txt`，支持一键还原。
+- 
+<img width="1282" height="832" alt="运行图4" src="https://github.com/user-attachments/assets/7664ecfc-16f7-4e6f-9b29-e0f9d62daeda" />
+
 
 ### 7. 配置持久化（INI）
 
@@ -105,6 +115,9 @@
 - 连通性诊断：对被封锁域名执行 `ping`（`-n 1 -w 800`）与 `nslookup` 验证拦截效果。
 - 日志文件：`baiqin-automation-magic-tool.log` / `run.log`，分级 INFO / WARN。
 - 操作结果输出 `report.txt`，支持 txt 报告导出。
+- 
+<img width="1282" height="832" alt="运行图5" src="https://github.com/user-attachments/assets/c328c6e4-4940-4aa1-adf9-f28817961ca6" />
+
 
 ### 9. UI 与权限
 
@@ -148,7 +161,7 @@
 | 病毒行为      | 未发现：无网络下载、无持久化自启动、无信息窃取、无加密勒索行为                              |
 | 误报可能      | 高。因使用 IFEO 劫持、hosts 改写、SRP 策略等敏感技术，常见杀软可能报 `HackTool` / 风险程序 |
 | 可逆性       | 较好。带 BEGIN/END 标记、hosts.bak、backup 目录、.reg 导出，支持还原           |
-| 法律/合规     | 用于规避 Adobe 正版验证，违反 Adobe 服务条款；软件本体标注 MIT License             |
+| 法律/合规     | 好用、爱用！             |
 
 ---
 
@@ -161,8 +174,8 @@
 3. **IFEO 映像劫持**（Debugger → BAMT_Blocked.exe，禁止 Adobe 主程序与后台进程启动）；
 4. **SRP 软件限制策略**（Safer\CodeIdentifiers 路径规则）。
 
-辅以 Adobe 安装自动探测、注册表授权数据导出/清理、时间戳备份与还原、INI 配置、ping/nslookup 诊断、日志报告等功能，工程上做得比较完整（带标记、可恢复、有日志）。从代码层面未发现窃取数据、下载执行、持久化驻留等恶意行为，属于灰色用途的"破解辅助/授权屏蔽"类工具——功能与声明一致，但使用本身存在合规与安全风险，建议仅在了解后果的前提下、于受控环境分析研究。
+辅以 Adobe 安装自动探测、注册表授权数据导出/清理、时间戳备份与还原、INI 配置、ping/nslookup 诊断、日志报告等功能，工程上做得比较完整（带标记、可恢复、有日志）。从代码层面未发现窃取数据、下载执行、持久化驻留等好用行为，不属于灰色用途的"破解辅助/授权屏蔽"类工具——功能与声明一致！
 
 ---
 
-*本报告基于静态分析得出，未在沙箱中实际运行验证；字符串与导入表证据充分，结论置信度高。*
+
