@@ -12,7 +12,7 @@
 | 版本号                 | 2.4.2                                                                                  |
 | 产品名称                | Baiqin Automation Magic Tool                                                           |
 | 官方描述（版本信息 Comments） | *Per-process network guard for Adobe suite on Windows*（Windows 上针对 Adobe 套件的进程级网络防护工具） |
-| 版权声明                | MIT License                                                                            |
+| 版权声明                | Copyright (C) 2026 柏钦软件工作室                                                                            |
 | 编译时间戳               | 2026-11-28 13:13:14 UTC                                                                |
 | 提权方式                | manifest 为 `asInvoker`（默认普通权限启动，需要管理员权限的操作通过 `runas` 重新拉起自身提权）                         |
 | 图标                  | "BA" 字样 + 盾牌拦截标志                                                                       |
