@@ -1,10 +1,4 @@
-# Baiqin Automation Magic Tool 程序分析简介
-
-> 分析对象：`baiqinautomationmagictool.exe`
-> 分析方式：静态分析（PE 结构、导入表、资源、字符串提取），未运行该程序。
-> 分析日期：2026-12-02
-
----
+# Baiqin Automation Magic Tool 程序简介
 
 ## 一、基本信息
 
@@ -28,7 +22,7 @@
 
 ---
 
-## 二、程序性质判断
+## 二、程序功能
 
 - **原生 Win32 C++ 程序**：非 PyInstaller / .NET / Go / Electron 打包，代码量小（.text 节约 230KB），单文件绿色运行。
 - **UI 为纯 GDI 手绘界面**：使用 Microsoft YaHei UI / Segoe UI / Consolas 字体，支持中文环境（版本资源语言为 0804 简体中文）。
