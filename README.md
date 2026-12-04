@@ -5,15 +5,13 @@
 | 属性                  | 内容                                                                                     |
 | ------------------- | -------------------------------------------------------------------------------------- |
 | 文件名                 | `baiqinautomationmagictool.exe`                                                        |
-| 文件大小                | 559,616 字节（约 546 KB）                                                                   |
+| 文件大小                | 551KB                                                                   |
 | 文件类型                | PE32+ 可执行文件（Windows GUI 程序，x86-64 原生 C/C++，MSVC 编译）                                    |
-| SHA-256             | `fc143173665836680442fe8a9541eaa41c560bd5fa66b6de51d8b350e0ff864a`                     |
-| MD5                 | `348c40cd4a189727933ac8b8e06066b0`                                                     |
 | 版本号                 | 2.4.2                                                                                  |
 | 产品名称                | Baiqin Automation Magic Tool                                                           |
 | 官方描述（版本信息 Comments） | *Per-process network guard for Adobe suite on Windows*（Windows 上针对 Adobe 套件的进程级网络防护工具） |
 | 版权声明                | Copyright (C) 2026 柏钦软件工作室                                                                            |
-| 编译时间戳               | 2026-11-28 13:13:14 UTC                                                                |
+| 编译时间戳               | 2026-‎12-‎04，‏‎19:10:25 UTC                                                                |
 | 提权方式                | manifest 为 `asInvoker`（默认普通权限启动，需要管理员权限的操作通过 `runas` 重新拉起自身提权）                         |
 | 图标                  | "BA" 字样 + 盾牌拦截标志                                                                       |
 | 运行库依赖               | KERNEL32 / USER32 / GDI32 / COMDLG32 / ADVAPI32 / SHELL32（均为 Windows 系统库，无第三方运行时依赖）    |
