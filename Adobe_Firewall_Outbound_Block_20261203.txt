@@ -1,0 +1,421 @@
+﻿==================================================================
+ 防火墙出站阻断清单 · Adobe 相关进程
+==================================================================
+生成时间   : 2026-12-03 22:28:12
+主机       : PC-20220119OPXH
+系统       : Microsoft Windows 10 专业版 (10.0.19045)
+当前网络   : 网络 11  (Public)
+防火墙配置 : Domain=True  Private=False  Public=False
+
+【统计】
+出站方向阻断规则总数      : 64  （含系统默认 OUTBOUND_RULE，程序为 Any）
+其中 Adobe 相关规则       : 56
+不重复程序路径            : 56
+不重复进程名              : 49
+程序文件缺失（幽灵路径）  : 0
+本工具自建 Block-BAMT-*   : 0  （工具当前处于已恢复状态）
+规则来源                  : 历史手工规则 Block-PS2025-*
+
+==================================================================
+ 一、进程名去重清单（按名称排序）
+==================================================================
+01. AAM Registration Notifier.exe
+02. AAM Updates Notifier.exe
+03. AAMCustomHook.exe
+04. AAMLauncher.exe
+05. AAMLauncherUtil.exe
+06. AASIapp.exe
+07. Adobe Application Manager (Updater).exe
+08. Adobe Crash Processor.exe
+09. Adobe Desktop Service.exe
+10. Adobe Update Helper.exe
+11. Adobe_Helperx32.exe
+12. Adobe_Helperx64.exe
+13. adobe_licensing_helper.exe
+14. adobe_licensing_wf_helper.exe
+15. adobe_licensing_wf.exe
+16. adobe_lichelper.exe
+17. adobe_licutil.exe
+18. AdobeARMHelper.exe
+19. AdobeIPCBroker.exe
+20. AdobeIPCBrokerCustomHook.exe
+21. ADSCustomHook.exe
+22. armsvc.exe
+23. CCLibrary.exe
+24. CCLibraryUninstallHook.exe
+25. CCXProcess.exe
+26. CEPHtmlEngine.exe
+27. CoreSyncCustomHook.exe
+28. CRLogTransport.exe
+29. CRWindowsClientService.exe
+30. CustomHook_Helperx64.exe
+31. elevated_tracing_service.exe
+32. HDCoreCustomHook.exe
+33. HDHelper.exe
+34. LogTransport2.exe
+35. msedgewebview2.exe
+36. node.exe
+37. notification_helper.exe
+38. PDapp.exe
+39. Photoshop.exe
+40. PlatformUtil.exe
+41. RuntimeCustomHook.exe
+42. Set-up.exe
+43. Setup.exe
+44. sniffer.exe
+45. TokenGenerator64.exe
+46. TokenResolverx64.exe
+47. Uninstaller.exe
+48. updatercorehelper.exe
+49. updaterstartuputility.exe
+
+==================================================================
+ 二、规则明细
+==================================================================
+
+[1] AAM Registration Notifier.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\LWA\AAM Registration Notifier.exe
+    规则名称 : Block-PS2025-AAM Registration Notifier.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[2] AAM Updates Notifier.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\AAM Updates Notifier.exe
+    规则名称 : Block-PS2025-UWA-AAM Updates Notifier.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[3] AAMCustomHook.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\core\AAMCustomHook.exe
+    规则名称 : Block-PS2025-AAMCustomHook.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[4] AAMLauncher.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\AAMLauncher.exe
+    规则名称 : Block-PS2025-AAMLauncher.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[5] AAMLauncherUtil.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\core\AAMLauncherUtil.exe
+    规则名称 : Block-PS2025-AAMLauncherUtil.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[6] AASIapp.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\P7\AASIapp.exe
+    规则名称 : Block-PS2025-AASIapp.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[7] Adobe Application Manager (Updater).exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\Adobe Application Manager (Updater).exe
+    规则名称 : Block-PS2025-UWA-Adobe Application Manager (Updater).exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[8] Adobe Crash Processor.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\ADS\Adobe Crash Processor.exe
+    规则名称 : Block-PS2025-ADS-Adobe Crash Processor.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[9] Adobe Desktop Service.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\ADS\Adobe Desktop Service.exe
+    规则名称 : Block-PS2025-ADS-Adobe Desktop Service.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[10] Adobe Update Helper.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\HDBox\Adobe Update Helper.exe
+    规则名称 : Block-PS2025-HDBox-Adobe Update Helper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[11] Adobe_Helperx32.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\DECore\DE5\resources\libraries\Adobe_Helperx32.exe
+    规则名称 : Block-PS2025-Adobe_Helperx32.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[12] Adobe_Helperx64.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\DECore\DE5\resources\libraries\Adobe_Helperx64.exe
+    规则名称 : Block-PS2025-Adobe_Helperx64.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[13] adobe_licensing_helper.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\P7\adobe_licensing_helper.exe
+    规则名称 : Block-PS2025-P7-adobe_licensing_helper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[14] adobe_licensing_helper.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\LCC\adobe_licensing_helper.exe
+    规则名称 : Block-PS2025-LCC-adobe_licensing_helper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[15] adobe_licensing_wf_helper.exe
+    程序路径 : C:\Program Files\Common Files\Adobe\Adobe Desktop Common\NGL\adobe_licensing_wf_helper.exe
+    规则名称 : Block-PS2025-NGL-adobe_licensing_wf_helper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[16] adobe_licensing_wf.exe
+    程序路径 : C:\Program Files\Common Files\Adobe\Adobe Desktop Common\NGL\adobe_licensing_wf.exe
+    规则名称 : Block-PS2025-NGL-adobe_licensing_wf.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[17] adobe_lichelper.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\P7\adobe_lichelper.exe
+    规则名称 : Block-PS2025-P7-adobe_lichelper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[18] adobe_licutil.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\LWA\adobe_licutil.exe
+    规则名称 : Block-PS2025-LWA-adobe_licutil.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[19] adobe_licutil.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\P6\adobe_licutil.exe
+    规则名称 : Block-PS2025-P6-adobe_licutil.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[20] adobe_licutil.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\P7\adobe_licutil.exe
+    规则名称 : Block-PS2025-P7-adobe_licutil.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[21] AdobeARMHelper.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\ARM\1.0\AdobeARMHelper.exe
+    规则名称 : Block-PS2025-1.0-AdobeARMHelper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[22] AdobeIPCBroker.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\IPC\AdobeIPCBroker.exe
+    规则名称 : Block-PS2025-AdobeIPCBroker.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[23] AdobeIPCBroker.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\IPCBox\AdobeIPCBroker.exe
+    规则名称 : Block-PS2025-IPCBox-AdobeIPCBroker.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[24] AdobeIPCBrokerCustomHook.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\IPCBox\customhook\AdobeIPCBrokerCustomHook.exe
+    规则名称 : Block-PS2025-AdobeIPCBrokerCustomHook.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[25] ADSCustomHook.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\ADS\customHook\ADSCustomHook.exe
+    规则名称 : Block-PS2025-ADSCustomHook.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[26] armsvc.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\ARM\1.0\armsvc.exe
+    规则名称 : Block-PS2025-armsvc.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[27] CCLibrary.exe
+    程序路径 : C:\Program Files\Common Files\Adobe\Creative Cloud Libraries\CCLibrary.exe
+    规则名称 : Block-PS2025-Creative Cloud Libraries-CCLibrary.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[28] CCLibraryUninstallHook.exe
+    程序路径 : C:\Program Files\Common Files\Adobe\Creative Cloud Libraries\libs\CCLibraryUninstallHook.exe
+    规则名称 : Block-PS2025-CCLibraryUninstallHook.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[29] CCXProcess.exe
+    程序路径 : C:\Program Files\Adobe\Adobe Creative Cloud Experience\CCXProcess.exe
+    规则名称 : Block-PS2025-Adobe Creative Cloud Experience-CCXProcess.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[30] CEPHtmlEngine.exe
+    程序路径 : C:\PS2025\Adobe Photoshop 2025\Required\CEP\CEPHtmlEngine\CEPHtmlEngine.exe
+    规则名称 : Block-PS2025-CEPHtmlEngine-CEPHtmlEngine.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[31] CoreSyncCustomHook.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\CoreSyncExtension\customhook\CoreSyncCustomHook.exe
+    规则名称 : Block-PS2025-CoreSyncCustomHook.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[32] CRLogTransport.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\ADS\CRLogTransport.exe
+    规则名称 : Block-PS2025-CRLogTransport.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[33] CRWindowsClientService.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\ADS\CRWindowsClientService.exe
+    规则名称 : Block-PS2025-CRWindowsClientService.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[34] CRWindowsClientService.exe
+    程序路径 : C:\PS2025\Adobe Photoshop 2025\CRWindowsClientService.exe
+    规则名称 : Block-PS2025-Adobe Photoshop 2025-CRWindowsClientService.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[35] CustomHook_Helperx64.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\DECore\DE5\resources\libraries\CustomHook_Helperx64.exe
+    规则名称 : Block-PS2025-CustomHook_Helperx64.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[36] elevated_tracing_service.exe
+    程序路径 : C:\Program Files\Common Files\Adobe\Microsoft\EdgeWebView\elevated_tracing_service.exe
+    规则名称 : Block-PS2025-elevated_tracing_service.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[37] HDCoreCustomHook.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\HDBox\customhook\HDCoreCustomHook.exe
+    规则名称 : Block-PS2025-HDCoreCustomHook.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[38] HDHelper.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\HDBox\HDHelper.exe
+    规则名称 : Block-PS2025-HDHelper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[39] LogTransport2.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\LogTransport2.exe
+    规则名称 : Block-PS2025-LogTransport2.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[40] msedgewebview2.exe
+    程序路径 : C:\Program Files\Common Files\Adobe\Microsoft\EdgeWebView\msedgewebview2.exe
+    规则名称 : Block-PS2025-msedgewebview2.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[41] node.exe
+    程序路径 : C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe
+    规则名称 : Block-PS2025-libs-node.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[42] node.exe
+    程序路径 : C:\Program Files\Common Files\Adobe\Creative Cloud Libraries\libs\node.exe
+    规则名称 : Block-PS2025-CCLibs-node.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[43] node.exe
+    程序路径 : C:\PS2025\Adobe Photoshop 2025\node.exe
+    规则名称 : Block-PS2025-Adobe Photoshop 2025-node.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[44] notification_helper.exe
+    程序路径 : C:\Program Files\Common Files\Adobe\Microsoft\EdgeWebView\notification_helper.exe
+    规则名称 : Block-PS2025-notification_helper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[45] PDapp.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\core\PDapp.exe
+    规则名称 : Block-PS2025-core-PDapp.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[46] Photoshop.exe
+    程序路径 : C:\PS2025\Adobe Photoshop 2025\Photoshop.exe
+    规则名称 : Block-PS2025-Photoshop.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[47] PlatformUtil.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\DECore\PlatformUtil.exe
+    规则名称 : Block-PS2025-PlatformUtil.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[48] RuntimeCustomHook.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\Runtime\customhook\RuntimeCustomHook.exe
+    规则名称 : Block-PS2025-RuntimeCustomHook.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[49] Set-up.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\HDBox\Set-up.exe
+    规则名称 : Block-PS2025-Set-up.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[50] Setup.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\HDBox\Setup.exe
+    规则名称 : Block-PS2025-Setup.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[51] sniffer.exe
+    程序路径 : C:\PS2025\Adobe Photoshop 2025\sniffer.exe
+    规则名称 : Block-PS2025-Adobe Photoshop 2025-sniffer.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[52] TokenGenerator64.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\D6\TokenGenerator64.exe
+    规则名称 : Block-PS2025-TokenGenerator64.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[53] TokenResolverx64.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\HDBox\TokenResolverx64.exe
+    规则名称 : Block-PS2025-TokenResolverx64.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[54] Uninstaller.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\Adobe Desktop Common\HDBox\Uninstaller.exe
+    规则名称 : Block-PS2025-Uninstaller.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[55] updatercorehelper.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\updatercorehelper.exe
+    规则名称 : Block-PS2025-UWA-updatercorehelper.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+[56] updaterstartuputility.exe
+    程序路径 : C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\updaterstartuputility.exe
+    规则名称 : Block-PS2025-UWA-updaterstartuputility.exe
+    方向/动作: 出站 / 阻止    启用: True    配置文件: Any
+    文件存在 : 是
+
+==================================================================
+ 三、说明
+==================================================================
+1. 本清单只统计 Windows 防火墙中「出站方向 + 阻止」且程序路径命中 Adobe 的规则，
+   入站规则未计入。
+2. 程序路径均为展开后的绝对路径；Windows 防火墙不会展开 %SystemDrive% 一类环境变量，
+   手工建规则时请直接填真实路径。
+3. 规则名称是给人看的，实际拦截靠「程序路径 + 方向 + 动作」，同名不同路径互不影响。
+4. 当前网络为公用（Public），规则配置文件需包含 Public 或为 Any 才真正生效。
+5. 本清单为记录用途，不含删除、修改动作。

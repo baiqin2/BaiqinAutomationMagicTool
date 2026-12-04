@@ -120,6 +120,7 @@ struct AppState
     int          hoverId;
     int          progress;
     int          activeStep;
+    bool         resolving;      /* 后台路径解析任务是否在跑（与 busy 分开，键盘操作仍可用） */
     std::wstring backupDir;      /* 本次备份目录 */
     std::wstring statusText;     /* 底部状态补充信息 */
     std::wstring resolveSummary; /* 路径解析统计，如「已解析 82/83 · 注册表 76 · 卸载表 4」 */
@@ -149,13 +150,13 @@ void         LogPush(AppState& app, LogLevel level, const std::wstring& msg);
 void         ConfigLoad(AppConfig& cfg, const std::wstring& iniPath);
 bool         ConfigSave(const AppConfig& cfg, const std::wstring& iniPath);
 
-/* 目标扫描 */
-void         ScanAdobeTargets(AppConfig& cfg);
+/* 目标扫描：allowDiskScan 为 true 时才允许盘符索引（用户点「扫描本机」） */
+void         ScanAdobeTargets(AppConfig& cfg, bool allowDiskScan = true);
 void         ApplyDefaultSelection(AppConfig& cfg);
 bool         AddTargetByPath(AppConfig& cfg, const std::wstring& exePath, std::wstring* err);
 
 /* 运行时路径解析：把「意图」解析成「本机事实」，不依赖绝对路径 */
-void         ResolveTargets(AppConfig& cfg);
+void         ResolveTargets(AppConfig& cfg, bool allowDiskScan = false);
 int          CountResolved(const AppConfig& cfg);
 const wchar_t* PathSourceLabel(PathSource s);
 std::wstring  BuildResolveSummary(const AppConfig& cfg);

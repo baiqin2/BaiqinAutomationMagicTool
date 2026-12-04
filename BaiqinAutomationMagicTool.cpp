@@ -363,6 +363,9 @@ static void ReadStr(const wchar_t* sec, const wchar_t* key, std::wstring& out, c
     out = buf;
 }
 
+/* 前向声明：默认清单构建在 ConfigLoad 里就会用到，定义在扫描区 */
+static void FillDefaultTargets(AppConfig& cfg);
+
 void ConfigLoad(AppConfig& cfg, const std::wstring& iniPath)
 {
     cfg.blockOutbound = true;
@@ -379,7 +382,9 @@ void ConfigLoad(AppConfig& cfg, const std::wstring& iniPath)
 
     if (!PathExists(iniPath))
     {
-        ScanAdobeTargets(cfg);
+        /* 首次在新路径运行：只建「意图清单」，不做任何磁盘 IO。
+           全盘索引很慢，必须等窗口出来后在后台线程里做，否则启动就白屏。 */
+        FillDefaultTargets(cfg);
         ApplyDefaultSelection(cfg);
         return;
     }
@@ -466,14 +471,11 @@ void ConfigLoad(AppConfig& cfg, const std::wstring& iniPath)
 
     if (cfg.targets.empty())
     {
-        ScanAdobeTargets(cfg);
+        FillDefaultTargets(cfg);
         ApplyDefaultSelection(cfg);
     }
-    else
-    {
-        /* 每次启动都重新解析：换机、换盘、换安装目录都能自动对齐 */
-        ResolveTargets(cfg);
-    }
+    /* ini 里已有清单时也不在这里解析：解析统一交给界面起来后的后台线程，
+       保证「窗口先出现、路径后补齐」，换机/换盘不再卡在启动阶段 */
 }
 
 bool ConfigSave(const AppConfig& cfg, const std::wstring& iniPath)
@@ -604,7 +606,9 @@ static const wchar_t* kSharedProcs[] =
     L"msedgewebview2.exe"
 };
 
-static bool g_allowDiskScan = false;   /* 盘符回溯仅在用户点「扫描本机」时启用 */
+/* 盘符回溯改成「整机只建一次索引」：旧实现是每个 exe 各翻一遍全盘，
+   48 个目标就是 48 遍磁盘遍历，换机/换路径首启能拖到十几秒以上 */
+static const DWORD kExeIndexBudgetMs = 20000;
 
 static std::wstring TrimText(const std::wstring& s)
 {
@@ -967,77 +971,81 @@ static std::wstring FindFileUnder(const std::wstring& dir, const std::wstring& k
     return out;
 }
 
-/* ---------- 盘符回溯（带时间预算，拒绝死循环） ---------- */
-static bool SearchExeRecursive(const std::wstring& dir, const std::wstring& keyLower,
-                               int depth, int maxDepth, DWORD start, DWORD budgetMs,
-                               const wchar_t* const* skip, size_t skipCount,
-                               std::wstring& out)
+/* ---------- 盘符索引：整机固定盘只遍历一次，48 个目标共享同一份结果 ---------- */
+typedef std::map<std::wstring, std::wstring> ExeIndex;
+
+static void IndexExeRecursive(const std::wstring& dir, int depth, int maxDepth,
+                              DWORD start, DWORD budgetMs,
+                              const wchar_t* const* skip, size_t skipCount,
+                              ExeIndex& out, bool& stop)
 {
-    if (depth > maxDepth) return false;
-    if (GetTickCount() - start > budgetMs) return false;
+    if (depth > maxDepth || stop) return;
+    if (GetTickCount() - start > budgetMs) { stop = true; return; }
 
     WIN32_FIND_DATAW fd{};
     HANDLE h = FindFirstFileW((dir + L"\\*").c_str(), &fd);
-    if (h == INVALID_HANDLE_VALUE) return false;
+    if (h == INVALID_HANDLE_VALUE) return;
 
-    bool found = false;
     do
     {
+        if (stop) break;
+
         const std::wstring name = fd.cFileName;
         if (name == L"." || name == L"..") continue;
 
-        if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0)
+        if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0)
         {
-            if (LowerCase(name) == keyLower)
+            const std::wstring ln = LowerCase(name);
+            if (ln == L"$recycle.bin" || ln == L"system volume information") continue;
+
+            bool skipThis = false;
+            for (size_t s = 0; s < skipCount; ++s)
             {
-                out = CombinePath(dir, name);
-                found = true;
-                break;
+                if (ln == skip[s])
+                {
+                    skipThis = true;
+                    break;
+                }
             }
-            continue;
+            if (skipThis) continue;
+
+            IndexExeRecursive(CombinePath(dir, name), depth + 1, maxDepth, start, budgetMs,
+                              skip, skipCount, out, stop);
+        }
+        else
+        {
+            const std::wstring ln = LowerCase(name);
+            if (ln.size() > 4 && ln.compare(ln.size() - 4, 4, L".exe") == 0
+                && out.find(ln) == out.end())
+            {
+                out[ln] = CombinePath(dir, name);
+            }
         }
 
-        const std::wstring ln = LowerCase(name);
-        bool skipThis = false;
-        for (size_t s = 0; s < skipCount; ++s)
-        {
-            if (ln == skip[s])
-            {
-                skipThis = true;
-                break;
-            }
-        }
-        if (skipThis) continue;
-
-        if (SearchExeRecursive(CombinePath(dir, name), keyLower, depth + 1, maxDepth,
-                               start, budgetMs, skip, skipCount, out))
-        {
-            found = true;
-            break;
-        }
-        if (GetTickCount() - start > budgetMs) break;
-    } while (FindNextFileW(h, &fd));
+        if (GetTickCount() - start > budgetMs) { stop = true; break; }
+    } while (FindNextFileW(h, &fd) != FALSE);
 
     FindClose(h);
-    return found;
 }
 
-static bool SearchExeOnFixedDrives(const std::wstring& exe, std::wstring& outPath, DWORD budgetMs)
+static void BuildExeIndex(ExeIndex& out, DWORD budgetMs)
 {
     static const wchar_t* kSkip[] =
     {
         L"windows", L"system32", L"syswow64", L"winsxs", L"$recycle.bin",
         L"node_modules", L"driverstore", L"drivers", L"assembly", L"installer",
-        L"temp", L"tmp", L"cache", L"packages", L"softwaredistribution"
+        L"temp", L"tmp", L"cache", L"packages", L"softwaredistribution",
+        L"system volume information", L"programdata"
     };
 
     const DWORD start = GetTickCount();
-    const std::wstring key = LowerCase(exe);
     const DWORD drives = GetLogicalDrives();
+    bool stop = false;
 
-    for (int i = 0; i < 26; ++i)
+    for (int i = 0; i < 26 && !stop; ++i)
     {
         if ((drives & (1UL << i)) == 0) continue;
+
         wchar_t root[4];
         root[0] = static_cast<wchar_t>(L'A' + i);
         root[1] = L':';
@@ -1045,16 +1053,9 @@ static bool SearchExeOnFixedDrives(const std::wstring& exe, std::wstring& outPat
         root[3] = 0;
         if (GetDriveTypeW(root) != DRIVE_FIXED) continue;
 
-        std::wstring found;
-        if (SearchExeRecursive(std::wstring(root), key, 0, 3, start, budgetMs,
-                               kSkip, ARRAYSIZE(kSkip), found))
-        {
-            outPath = found;
-            return true;
-        }
-        if (GetTickCount() - start > budgetMs) break;
+        IndexExeRecursive(std::wstring(root), 0, 4, start, budgetMs,
+                          kSkip, ARRAYSIZE(kSkip), out, stop);
     }
-    return false;
 }
 
 /* ---------- 归属校验：只认落在已知 Adobe 根目录内的路径 ---------- */
@@ -1085,7 +1086,7 @@ static bool IsUnderAnyRoot(const std::wstring& path, const std::vector<RootRef>&
 }
 
 /* ---------- 对外：解析全部目标路径 ---------- */
-void ResolveTargets(AppConfig& cfg)
+void ResolveTargets(AppConfig& cfg, bool allowDiskScan)
 {
     std::map<std::wstring, std::wstring> running;
     CollectRunningPaths(running);
@@ -1094,6 +1095,10 @@ void ResolveTargets(AppConfig& cfg)
     CollectUninstallRoots(roots);
     CollectAdobeRegRoots(roots);
     AddProgramFilesRoots(roots);
+
+    /* 盘符索引按需建一次，之后 48 个目标都查表，不再各自翻盘 */
+    ExeIndex index;
+    bool indexReady = false;
 
     /* 上次解析成功的位置也视为已知根：保证「同目录同名进程」仍能被认领 */
     for (size_t i = 0; i < cfg.targets.size(); ++i)
@@ -1203,16 +1208,22 @@ void ResolveTargets(AppConfig& cfg)
             }
         }
 
-        /* 7 盘符回溯：只有点「扫描本机」才启用，并带 12 秒预算 */
-        if (g_allowDiskScan)
+        /* 7 盘符索引：整机只遍历一次，48 个目标共享同一份结果 */
+        if (allowDiskScan)
         {
-            std::wstring found;
-            if (SearchExeOnFixedDrives(t.exe, found, 12000))
+            if (!indexReady)
             {
-                t.path = found;
+                BuildExeIndex(index, kExeIndexBudgetMs);
+                indexReady = true;
+            }
+
+            std::map<std::wstring, std::wstring>::const_iterator ix = index.find(key);
+            if (ix != index.end() && PathExists(ix->second))
+            {
+                t.path = ix->second;
                 t.source = PathSource::Scan;
                 t.resolved = true;
-                t.lastPath = found;
+                t.lastPath = t.path;
                 continue;
             }
         }
@@ -1299,21 +1310,9 @@ std::wstring BuildResolveSummary(const AppConfig& cfg)
     return s;
 }
 
-void ScanAdobeTargets(AppConfig& cfg)
+/* 只建「意图清单」，不做任何磁盘 IO：窗口出现前唯一允许执行的准备工作 */
+static void FillDefaultTargets(AppConfig& cfg)
 {
-    /* 记住旧勾选与手工条目：扫描不能冲掉用户的选择 */
-    std::map<std::wstring, std::pair<bool, bool> > oldSel;
-    std::vector<TargetItem> manualItems;
-    for (size_t i = 0; i < cfg.targets.size(); ++i)
-    {
-        const TargetItem& t = cfg.targets[i];
-        const std::wstring key = LowerCase(t.exe.empty() ? t.name : t.exe);
-        if (!key.empty()) oldSel[key] = std::make_pair(t.net, t.ban);
-        if (t.manual && !t.path.empty()) manualItems.push_back(t);
-    }
-
-    cfg.targets.clear();
-
     /* 1 各产品主程序：只写意图，路径交给解析器 */
     for (size_t i = 0; i < ARRAYSIZE(kProducts); ++i)
     {
@@ -1349,11 +1348,26 @@ void ScanAdobeTargets(AppConfig& cfg)
         it.ban = false;
         cfg.targets.push_back(it);
     }
+}
 
-    /* 3 解析：此处允许盘符回溯，12 秒预算封顶 */
-    g_allowDiskScan = true;
-    ResolveTargets(cfg);
-    g_allowDiskScan = false;
+void ScanAdobeTargets(AppConfig& cfg, bool allowDiskScan)
+{
+    /* 记住旧勾选与手工条目：扫描不能冲掉用户的选择 */
+    std::map<std::wstring, std::pair<bool, bool> > oldSel;
+    std::vector<TargetItem> manualItems;
+    for (size_t i = 0; i < cfg.targets.size(); ++i)
+    {
+        const TargetItem& t = cfg.targets[i];
+        const std::wstring key = LowerCase(t.exe.empty() ? t.name : t.exe);
+        if (!key.empty()) oldSel[key] = std::make_pair(t.net, t.ban);
+        if (t.manual && !t.path.empty()) manualItems.push_back(t);
+    }
+
+    cfg.targets.clear();
+    FillDefaultTargets(cfg);
+
+    /* 3 解析：是否允许盘符索引由调用方决定（扫描本机才开启） */
+    ResolveTargets(cfg, allowDiskScan);
 
     /* 4 对已定位的产品目录递归收集同目录其它 exe，保留原有细分粒度 */
     struct ExtraExe
@@ -1463,6 +1477,124 @@ void ApplyDefaultSelection(AppConfig& cfg)
         cfg.targets[i].net = true;
         cfg.targets[i].ban = IsSilentServiceName(key);
     }
+}
+
+/* ============================================================
+   后台路径解析：窗口先出来，扫描在工作线程里跑
+   ============================================================ */
+#define WM_APP_RESOLVE_DONE (WM_APP + 42)
+
+enum ResolveMode
+{
+    RESOLVE_ONLY = 0,   /* 启动时的轻量对齐，不做盘符索引 */
+    RESOLVE_SCAN = 1    /* 用户点「扫描本机」，允许全盘索引 */
+};
+
+struct ResolveJob
+{
+    HWND        hwnd;
+    AppConfig*  cfg;
+    ResolveMode mode;
+};
+
+static DWORD WINAPI ResolveThreadProc(LPVOID param)
+{
+    ResolveJob* job = static_cast<ResolveJob*>(param);
+    if (job == nullptr) return 0;
+
+    /* 线程只碰自己那份拷贝，主线程的 g_app.cfg 保持只读，避免竞态 */
+    if (job->mode == RESOLVE_SCAN)
+    {
+        ScanAdobeTargets(*job->cfg, true);
+    }
+    else
+    {
+        ResolveTargets(*job->cfg, false);
+    }
+
+    PostMessageW(job->hwnd, WM_APP_RESOLVE_DONE, 0, reinterpret_cast<LPARAM>(job));
+    return 0;
+}
+
+static bool StartResolveJob(AppState& app, ResolveMode mode)
+{
+    if (app.resolving || app.hwnd == nullptr) return false;
+
+    ResolveJob* job = new ResolveJob();
+    job->hwnd = app.hwnd;
+    job->mode = mode;
+    job->cfg  = new AppConfig();
+
+    job->cfg->blockOutbound   = app.cfg.blockOutbound;
+    job->cfg->blockInbound    = app.cfg.blockInbound;
+    job->cfg->persistentStore = app.cfg.persistentStore;
+    job->cfg->ensureFirewall  = app.cfg.ensureFirewall;
+    job->cfg->domains         = app.cfg.domains;
+    job->cfg->targets         = app.cfg.targets;
+
+    app.resolving = true;
+    app.resolveSummary = L"正在解析本机路径…";
+    InvalidateAll(app.hwnd);
+
+    HANDLE th = CreateThread(nullptr, 0, ResolveThreadProc, job, 0, nullptr);
+    if (th == nullptr)
+    {
+        delete job->cfg;
+        delete job;
+        app.resolving = false;
+        app.resolveSummary = BuildResolveSummary(app.cfg);
+        return false;
+    }
+    CloseHandle(th);
+    return true;
+}
+
+static void ApplyResolveJob(AppState& app, ResolveJob* job)
+{
+    if (job == nullptr) return;
+
+    const ResolveMode mode = job->mode;
+
+    if (mode == RESOLVE_SCAN)
+    {
+        /* 扫描会重建清单，直接整体换掉 */
+        app.cfg.targets.swap(job->cfg->targets);
+        app.cfg.domains.swap(job->cfg->domains);
+        app.scrollTargets = 0;
+    }
+    else
+    {
+        /* 轻量对齐只回填路径字段，用户本次的勾选状态一律保留 */
+        const size_t n = app.cfg.targets.size() < job->cfg->targets.size()
+                       ? app.cfg.targets.size() : job->cfg->targets.size();
+        for (size_t i = 0; i < n; ++i)
+        {
+            const TargetItem& src = job->cfg->targets[i];
+            TargetItem& dst = app.cfg.targets[i];
+            if (dst.manual) continue;
+            dst.path     = src.path;
+            dst.lastPath = src.lastPath;
+            dst.source   = src.source;
+            dst.resolved = src.resolved;
+        }
+    }
+
+    delete job->cfg;
+    delete job;
+
+    app.resolving = false;
+    app.resolveSummary = BuildResolveSummary(app.cfg);
+
+    /* 解析结果落盘，换路径第二次起就不必再找 */
+    ConfigSave(app.cfg, IniPath());
+
+    if (mode == RESOLVE_SCAN)
+    {
+        LogPush(app, LV_OK, L"扫描完成：" + FormatInt(static_cast<int>(app.cfg.targets.size()))
+                + L" 个程序，路径已解析 " + FormatInt(CountResolved(app.cfg)));
+    }
+
+    InvalidateAll(app.hwnd);
 }
 
 bool AddTargetByPath(AppConfig& cfg, const std::wstring& exePath, std::wstring* err)
@@ -3665,13 +3797,15 @@ static void HandleClick(AppState& app, int id)
         break;
 
     case HIT_SCAN:
-        ScanAdobeTargets(app.cfg);
-        ApplyDefaultSelection(app.cfg);
-        app.scrollTargets = 0;
-        app.resolveSummary = BuildResolveSummary(app.cfg);
-        LogPush(app, LV_OK, L"扫描完成："
-                + FormatInt(static_cast<int>(app.cfg.targets.size())) + L" 个程序，"
-                + L"路径已解析 " + FormatInt(CountResolved(app.cfg)));
+        /* 扫描同样走后台线程：界面不冻结，完成后由 WM_APP_RESOLVE_DONE 刷新 */
+        if (StartResolveJob(app, RESOLVE_SCAN))
+        {
+            LogPush(app, LV_INFO, L"开始扫描本机（后台进行，界面可继续操作）");
+        }
+        else
+        {
+            LogPush(app, LV_WARN, L"已有解析任务在运行，请稍候");
+        }
         break;
 
     case HIT_ADD:
@@ -3852,6 +3986,10 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
     case WM_ERASEBKGND:
         return 1;
 
+    case WM_APP_RESOLVE_DONE:
+        ApplyResolveJob(app, reinterpret_cast<ResolveJob*>(lParam));
+        return 0;
+
     case WM_PAINT:
         OnPaint(app);
         return 0;
@@ -3979,9 +4117,12 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR lpCmdLin
     g_app.scrollHosts = 0;
     g_app.scrollLog = 0;
 
+    /* 只做轻量加载：窗口出现前绝不做任何全盘 IO，
+       否则换机/换路径首启会长时间白屏（实测旧逻辑 18 秒） */
     ConfigLoad(g_app.cfg, IniPath());
+    g_app.resolving = false;
     g_app.applied = DetectAppliedByHosts();
-    g_app.resolveSummary = BuildResolveSummary(g_app.cfg);
+    g_app.resolveSummary = L"正在解析本机路径…";
 
     LogPush(g_app, LV_INFO, std::wstring(APP_TITLE) + L" v" + APP_VERSION + L" 启动");
     LogPush(g_app, IsProcessElevated() ? LV_OK : LV_WARN,
@@ -4061,6 +4202,9 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR lpCmdLin
 
     ShowWindow(hwnd, nCmdShow);
     UpdateWindow(hwnd);
+
+    /* 窗口已经在屏幕上了，路径解析才开始，慢也只会更新统计条，不会白屏 */
+    StartResolveJob(g_app, RESOLVE_ONLY);
 
     MSG msg;
     while (GetMessageW(&msg, nullptr, 0, 0) > 0)
