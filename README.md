@@ -154,6 +154,7 @@
 | 误报可能      | 高。因使用 IFEO 劫持、hosts 改写、SRP 策略等敏感技术，常见杀软可能报 `HackTool` / 风险程序 |
 | 可逆性       | 较好。带 BEGIN/END 标记、hosts.bak、backup 目录、.reg 导出，支持还原           |
 | 法律/合规     | 好玩、爱玩，普通人也能免费使用PS、PR、AE等，有这个软件在，几乎可以实现操作不让这类软件联网！             |
+| 备用下载渠道     | 蓝奏云跳转后密码：7ymb，然后再点击“下载”按钮](https://wwbfz.lanzout.com/ivLcg4kuot1e)             |
 
 ---
 
